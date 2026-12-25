@@ -5,11 +5,7 @@ ${SegmentInit}
 	StrCpy $1 $0 3 0
 		
 	${If} $1 == "ARM"
-		${If} $CmdLineParams != ""
-            ${ReadLauncherConfig} $ProgramExecutable Launch ProgramExecutableWhenParametersARM64
-        ${Else}
-            ${ReadLauncherConfig} $ProgramExecutable Launch ProgramExecutableARM64
-        ${EndIf}
+		${ReadLauncherConfig} $ProgramExecutable Launch ProgramExecutableARM64
 		${SetEnvironmentVariablesPath} FullAppDir "$EXEDIR\App\AnyBurnARM64"
 		Rename "$EXEDIR\App\AnyBurn32\Lang" "$EXEDIR\App\AnyBurnARM64\Lang"
         Rename "$EXEDIR\App\AnyBurn\Lang" "$EXEDIR\App\AnyBurnARM64\Lang"
